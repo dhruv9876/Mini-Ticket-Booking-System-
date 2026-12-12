@@ -67,3 +67,12 @@ def test_login_rejects_wrong_password(api_client):
         "username": "alice", "password": "wrong"
     }, format="json")
     assert res.status_code == 401
+
+
+def test_login_response_includes_username_and_role(api_client):
+    User.objects.create_user("boss", "b@x.com", "StrongPass123", is_staff=True)
+    res = api_client.post(LOGIN_URL, {
+        "username": "boss", "password": "StrongPass123"
+    }, format="json")
+    assert res.data["username"] == "boss"
+    assert res.data["is_staff"] is True
