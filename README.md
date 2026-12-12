@@ -73,4 +73,3 @@ The full output is in [test-report.txt](test-report.txt). Summary: **PASTE_RESUL
 
 Every AI-assisted commit carries a `Co-authored-by` trailer. The full, unedited chat history is in the `prompts/` folder.
 
-**Reflection:** WRITE 3-4 SENTENCES IN YOUR OWN WORDS. For example: what AI sped up, what you had to fix or verify yourself, and what you learned (transactions, the 401 vs 403 difference, and so on).
