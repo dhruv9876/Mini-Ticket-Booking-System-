@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from rest_framework import generics, permissions
 from rest_framework_simplejwt.views import TokenObtainPairView
-
+from .serializers import LoginSerializer, RegisterSerializer
 from .serializers import RegisterSerializer
 
 
@@ -11,4 +11,5 @@ class RegisterView(generics.CreateAPIView):
 
 
 class LoginView(TokenObtainPairView):
+    serializer_class = LoginSerializer
     permission_classes = [permissions.AllowAny]
